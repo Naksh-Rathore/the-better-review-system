@@ -1,7 +1,9 @@
 <a href="{% url "core:home" %}" style="font-size: 2rem;">Review System</a><br>
 
 {% if request.user.is_authenticated%}
+<h3>Welcome {{request.user.username}}</h2>
 <a href="{% url "accounts:logout" %}">Log Out</a>
+
 {% else %}
 <a href="{% url "accounts:login" %}">Log In</a>
 {% endif %}
