@@ -5,7 +5,19 @@
     <form method="POST" action="" enctype="multipart/form-data">
         {% csrf_token %}
 
-        {{ form.as_p }}
+        <h5>Mandatory fields will have an asterisk (*) next to them.</h5>
+
+        {% for field in form %}
+        <label for="{{ field.auto_id }}">
+            {{ field.label }}
+            {% if field.field.required %}
+                <span class="required" aria-hidden="true">*</span>
+            {% endif %}
+        </label>
+
+        {{ field }}
+        <br>
+        {% endfor %}
 
         <input type="submit" value="Create Company">
     </form>

@@ -5,13 +5,17 @@
     <small>Created {{company.created|timesince}} ago</small><br>
     <small>Owner: {{company.user}}</small><br>
 
-    {% if company.image %}
-        <img src="{{ company.image.url }}" alt="Company Image">
+    <img src="{{ company.image.url }}" alt="Company Image">
+    
+    {% if company.website %}
+        <a href="{{ company.website }}" target="_blank" rel="noopener noreferrer">
+            <h1>{{company.name}}</h1>
+        </a>
+    {% endif %}    
+    {% if company.motto %}
+        <h3>{{company.motto}}</h3>
     {% endif %}
-    
-    <h1>{{company.name}}</h1>
-    
-    <h3>{{company.motto}}</h3>
+
     <p>{{company.description}}</p>
 
     <h2>Rating: {{company.rating|floatformat:-2}}/10</h2>

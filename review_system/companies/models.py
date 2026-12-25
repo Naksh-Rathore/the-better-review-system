@@ -10,11 +10,13 @@ class Company(models.Model):
     image = models.ImageField()
     name = models.CharField(max_length=25)
     
-    motto = models.CharField(max_length=50)
+    motto = models.CharField(max_length=50, blank=True, null=True)
     description = models.TextField()
-    
+
+    website = models.URLField(max_length=255, blank=True, null=True)
+
     rating = models.DecimalField(
-        default=5.0,
+        default=10.0,
         validators=[MinValueValidator(0.0), MaxValueValidator(10.0)],
         max_digits=3,
         decimal_places=1,

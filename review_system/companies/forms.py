@@ -5,4 +5,4 @@ from .models import Company
 class CompanyForm(ModelForm):
     class Meta:
         model = Company
-        fields = ["image", "name", "motto", "description"]
+        fields = ["image", "name", "motto", "description", "website"]
