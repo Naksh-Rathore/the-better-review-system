@@ -7,7 +7,6 @@ from django.contrib.auth.models import User
 class Company(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, null=True)
 
-    image = models.ImageField()
     name = models.CharField(max_length=25)
     
     motto = models.CharField(max_length=50, blank=True, null=True)
