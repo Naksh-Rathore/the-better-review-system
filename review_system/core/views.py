@@ -1,5 +1,9 @@
 from django.shortcuts import render
 
-# Create your views here.
+from companies.models import Company
+
 def home(request):
-    return render(request, "core/home.html")
+    companies = Company.objects.order_by("-rating", "-pk")[:20]
+
+    context = {"companies": companies}
+    return render(request, "core/home.html", context)

@@ -1,0 +1,17 @@
+{% for company in companies %}
+<div>
+    {% if request.user == company.user %}
+        <a href="">Edit</a>
+        <a href="">Delete</a><br>
+    {% endif %}
+
+    <a href="">@{{ company.user.username }}</a>
+
+    <h5>
+        <a href="{% url 'companies:view_company' company.id %}">{{ company.name }} (ID: {{ company.id }})</a>
+    </h5>
+    <hr/>
+</div>
+{% empty %}
+    <p>No companies found.</p>
+{% endfor %}
