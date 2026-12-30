@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     "core",
     "companies",
     "accounts",
+    "reviews",
 ]
 
 MIDDLEWARE = [
