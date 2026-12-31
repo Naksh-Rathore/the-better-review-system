@@ -30,3 +30,19 @@ def create_company(request):
 
     context = { "form": form }
     return render(request, "companies/create_company.html", context)
+
+@login_required(login_url="accounts:login")
+def edit_company(request, pk):
+    company = get_object_or_404(Company, pk=pk)
+
+    if request.method == "POST":
+        form = CompanyForm(request.POST, instance=company)
+
+        if form.is_valid():
+            form.save()
+            return redirect('companies:view_company', pk=company.pk)
+    else:
+        form = CompanyForm(instance=company)
+
+    context = { "form": form, }
+    return render(request, "companies/edit_company.html", context)

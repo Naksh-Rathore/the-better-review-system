@@ -1,7 +1,7 @@
 {% for company in companies %}
 <div>
     {% if request.user == company.user %}
-        <a href="">Edit</a>
+        <a href="{% url "companies:edit_company" company.pk %}">Edit</a>
         <a href="">Delete</a><br>
     {% endif %}
 
