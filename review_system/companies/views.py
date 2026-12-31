@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 
@@ -6,7 +6,7 @@ from .models import Company
 from .forms import CompanyForm
 
 def view_company(request, pk):
-    company = Company.objects.get(pk=pk)
+    company = get_object_or_404(Company, pk=pk)
 
     context = { "company": company }
     return render(request, "companies/view_company.html", context)
