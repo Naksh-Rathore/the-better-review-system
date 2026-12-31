@@ -1,5 +1,4 @@
 To do:
 
-* Implement editing and deleting of companies
 * Implement viewing, editing, deleting of reviews
 * Implement dynamic rating change of a company when a review is added, changed, or deleted
