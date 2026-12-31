@@ -1,10 +1,15 @@
 {% extends "main.html" %}
 
 {% block content %}
-
 <div>
-    <h2>Companies For You:</h2>
-    {% include "core/companies_fyp.html" %}
+    <div>
+        <a href="{% url "companies:create_company" %}" class="btn">Create a Company</a>
+    </div>
+
+    <div>
+        <h2>Companies For You:</h2>
+        {% include "core/companies_fyp.html" %}
+    </div>
 </div>
 
 {% endblock content %}
