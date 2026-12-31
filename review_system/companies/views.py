@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
+from django.http import HttpResponse
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 
@@ -46,3 +47,19 @@ def edit_company(request, pk):
 
     context = { "form": form, }
     return render(request, "companies/edit_company.html", context)
+
+@login_required(login_url="accounts:login")
+def delete_company(request, pk):
+    company = get_object_or_404(Company, pk=pk)
+
+    if request.user != company.user:
+        return HttpResponse("You cannot delete this object.")
+
+    # The method is "POST" instead of "DELETE" due to the fact that HTML forms cannot have "DELETE" as a valid method
+    if request.method == "POST":
+        company.delete()
+    else:
+        obj = company.name
+
+    context = { "obj": obj }
+    return render(request, "delete.html", context)

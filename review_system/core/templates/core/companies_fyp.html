@@ -2,7 +2,7 @@
 <div>
     {% if request.user == company.user %}
         <a href="{% url "companies:edit_company" company.pk %}">Edit</a>
-        <a href="">Delete</a><br>
+        <a href="{% url "companies:delete_company" company.pk %}">Delete</a><br>
     {% endif %}
 
     <a href="">@{{ company.user.username }}</a>

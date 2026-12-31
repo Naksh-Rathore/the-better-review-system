@@ -1,0 +1,15 @@
+{% extends "main.html" %}
+
+{% block content %}
+
+<!-- The form uses "POST" instead of "DELETE" due to the fact that HTML forms cannot have "DELETE" as a valid method -->
+<form method="POST" action="">
+    {% csrf_token %}
+
+    <p>Are you sure you want to delete "{{obj}}"?</p>
+
+    <input type="submit" value="Confirm" />
+    <a href="{{request.META.HTTP_REFERER}}">Go Back</a>
+</form>
+
+{% endblock content %}
