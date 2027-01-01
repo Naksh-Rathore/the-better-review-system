@@ -16,6 +16,25 @@
 
     <p>{{company.description}}</p>
 
-    <h2>Rating: {{company.rating|floatformat:-2}}/10</h2>
+    <h2>Rating: {{company.rating|floatformat:-1}}/10</h2>
+    <hr>
+
+    <h3>Reviews:</h3>
+    {% for review in company.review_set.all %}
+        <div>
+            {% if request.user == company.user %}
+                <a href="">Edit</a>
+                <a href="">Delete</a><br>
+            {% endif %}
+
+            <a href="">@{{ review.user.username }}</a>
+
+            <h4>{{review.title}}: {{review.rating|floatformat:-1}}/10</h4>
+            <p>{{review.body}}</p>
+            <hr/>
+        </div>
+    {% empty %}
+        <p>No reviews found.</p>
+    {% endfor %}
 </div>
 {% endblock content %}
