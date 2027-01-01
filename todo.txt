@@ -1,4 +1,4 @@
 To do:
 
 * Implement creating, editing, deleting of reviews
-* Implement dynamic rating change of a company when a review is added, changed, or deleted
+* Implement dynamic rating change of a company when a review is added, changed, or deleted (use Django signals)
