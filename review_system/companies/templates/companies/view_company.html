@@ -22,7 +22,7 @@
     <h3>Reviews:</h3>
     {% for review in company.review_set.all %}
         <div>
-            {% if request.user == company.user %}
+            {% if request.user == company.user or request.user.is_superuser %}
                 <a href="">Edit</a>
                 <a href="">Delete</a><br>
             {% endif %}
