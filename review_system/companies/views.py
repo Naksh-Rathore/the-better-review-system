@@ -36,6 +36,9 @@ def create_company(request):
 def edit_company(request, pk):
     company = get_object_or_404(Company, pk=pk)
 
+    if request.user != company.user and not request.user.is_superuser:
+        return HttpResponse("You cannot edit this object.")
+
     if request.method == "POST":
         form = CompanyForm(request.POST, instance=company)
 
@@ -52,7 +55,7 @@ def edit_company(request, pk):
 def delete_company(request, pk):
     company = get_object_or_404(Company, pk=pk)
 
-    if request.user != company.user:
+    if request.user != company.user and not request.user.is_superuser:
         return HttpResponse("You cannot delete this object.")
 
     # The method is "POST" instead of "DELETE" due to the fact that HTML forms cannot have "DELETE" as a valid method
